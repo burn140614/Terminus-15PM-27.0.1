@@ -78,6 +78,7 @@ def main() -> None:
     assert "duo_milestone.m in Sources" in project
     assert "duo_worker_io.m in Sources" in project
     assert "revealer_squircle.png in Resources" in project
+    assert "ARCHS = arm64e;" in project
 
     engine = read(KRW / "krw.m")
     assert "sourceSubtype != 11" in engine

@@ -77,7 +77,7 @@ at most eight bytes within one 16 KiB kernel page. Writes check the copied
 bytes. If a step fails, they try to restore the original bytes. One public
 write is limited to 1 MiB. The caller must supply a mapped kernel address.
 
-For these targets, build with `ARCHS=arm64e`. `RUN TESTS` or `--auto` checks
+Terminus builds for `arm64e`. `RUN TESTS` or `--auto` checks
 a kernel read and an eight-byte write and restore, makes 128 more reads after
 ANE stops, and calls `krw_deinit`. Deinitialization restores the socket queue
 and releases both file descriptors and the locked app page. Five earlier

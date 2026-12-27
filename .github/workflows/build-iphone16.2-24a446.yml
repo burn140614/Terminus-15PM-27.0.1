@@ -63,11 +63,11 @@ jobs:
           set -e
           NOTES="$RUNNER_TEMP/release-notes.md"
           cat > "$NOTES" <<'EOF'
-          Unsigned arm64 IPA for iPhone 15 Pro Max (`iPhone16,2`) on iOS 27.0.1 (`24A446`).
+          Unsigned arm64e IPA for iPhone 15 Pro Max (`iPhone16,2`) on iOS 27.0.1 (`24A446`).
 
           - Exact-build profile: `iphone16,2-24A446`
           - Status: offline-verified candidate. This profile has not been runtime-tested on hardware.
-          - Build: unsigned arm64 IPA produced by `build.sh` with Xcode 26.3 and the iOS 26.2 SDK. The minimum iOS version is 26.0.
+          - Build: unsigned arm64e IPA produced by `build.sh` with Xcode 26.3 and the iOS 26.2 SDK. The minimum iOS version is 26.0.
           - Install: re-sign the IPA with your own Apple ID using AltStore, Sideloadly, or another sideloading tool.
           - Open Terminus and tap RUN TESTS to start the verification run.
           - When the tests pass, the button changes to RUN DEMO. Tap RUN DEMO to start the SpringBoard demo.
