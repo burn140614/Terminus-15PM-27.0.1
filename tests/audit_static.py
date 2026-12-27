@@ -34,6 +34,7 @@ def main() -> None:
         ("iPhone12,3", "24B156"),
         ("iPhone12,8", "24B156"),
         ("iPhone12,8", "24A446"),
+        ("iPhone16,2", "24A446"),
         ("iPhone19,2", "24A446"),
         ("iPhone19,4", "24A94425"),
         ("iPhone19,4", "24C65"),
@@ -70,6 +71,7 @@ def main() -> None:
     assert "grabkernel.m in Sources" in project
 
     engine = read(KRW / "krw.m")
+    assert "sourceSubtype != 11" in engine
     readme = read(ROOT / "readme.md")
     assert "- (BOOL)prefersBulkProof" in engine
     assert "return UsesH12NativeReadCarrier(_profile);" in engine

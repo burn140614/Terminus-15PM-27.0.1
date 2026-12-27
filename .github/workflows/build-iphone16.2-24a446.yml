@@ -1,0 +1,95 @@
+name: Build iPhone16,2 24A446 IPA
+
+on:
+  push:
+    tags:
+      - "v*-iphone16.2-*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: xcode-27
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@v4
+
+      - name: Select Xcode 27.2
+        run: |
+          set -e
+          test -d /Applications/Xcode_27.2.app
+          sudo xcode-select -s /Applications/Xcode_27.2.app/Contents/Developer
+          xcodebuild -version
+          xcodebuild -showsdks
+
+      - name: Build unsigned arm64e Terminus
+        run: |
+          set -e
+          xcodebuild \
+            -project Terminus.xcodeproj \
+            -target Terminus \
+            -configuration Release \
+            -sdk iphoneos \
+            SYMROOT="$GITHUB_WORKSPACE/build" \
+            ARCHS=arm64e \
+            ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            build
+          APP="$GITHUB_WORKSPACE/build/Release-iphoneos/Terminus.app"
+          test -x "$APP/Terminus"
+          lipo -info "$APP/Terminus"
+          lipo -info "$APP/Terminus" | grep -q arm64e
+          test -f "$APP/read_template.hwx"
+          test -f "$APP/zero_h18_template.hwx"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist"
+
+      - name: Package unsigned IPA
+        run: |
+          set -e
+          APP="$GITHUB_WORKSPACE/build/Release-iphoneos/Terminus.app"
+          STAGE="$RUNNER_TEMP/ipa"
+          IPA="$GITHUB_WORKSPACE/Terminus-1.0-iphone16.2-24A446-unsigned.ipa"
+          rm -rf "$STAGE"
+          mkdir -p "$STAGE/Payload"
+          cp -R "$APP" "$STAGE/Payload/Terminus.app"
+          (cd "$STAGE" && zip -qry "$IPA" Payload)
+          unzip -t "$IPA"
+          shasum -a 256 "$IPA" | tee "$IPA.sha256"
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Terminus-iphone16.2-24A446-unsigned
+          path: |
+            Terminus-1.0-iphone16.2-24A446-unsigned.ipa
+            Terminus-1.0-iphone16.2-24A446-unsigned.ipa.sha256
+          if-no-files-found: error
+
+      - name: Publish prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -e
+          NOTES="$RUNNER_TEMP/release-notes.md"
+          cat > "$NOTES" <<'EOF'
+          Unsigned arm64e IPA for iPhone 15 Pro Max (`iPhone16,2`) on iOS 27.0.1 (`24A446`).
+
+          - Exact-build profile: `iphone16,2-24A446`
+          - Status: offline-verified candidate. This profile has not been runtime-tested on hardware.
+          - Install: re-sign the IPA with your own Apple ID using AltStore, Sideloadly, or another sideloading tool.
+          - Open Terminus and tap RUN TESTS to start the verification run.
+
+          Running this exploit can panic or reboot the device. Back up your data first.
+          EOF
+          gh release create "$TAG" \
+            "Terminus-1.0-iphone16.2-24A446-unsigned.ipa" \
+            "Terminus-1.0-iphone16.2-24A446-unsigned.ipa.sha256" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Terminus for iPhone16,2 / 24A446" \
+            --notes-file "$NOTES" \
+            --prerelease

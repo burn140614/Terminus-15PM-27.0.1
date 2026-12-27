@@ -24,6 +24,10 @@ Terminus has been tested on these device/build pairs:
 | iPhone 18 Pro (`iPhone19,2`) | 27.0.1 | `24A446` |
 | iPhone Duo (`iPhone19,4`) | 27.1 | `24A94425` |
 
+An offline-verified candidate profile is also included for iPhone 15 Pro Max
+(`iPhone16,2`) on iOS 27.0.1 (`24A446`). It has not been runtime-tested on
+hardware. See [iphone16,2-24a446.json](device_profiles/iphone16,2-24a446.json).
+
 Bringing up a target means deriving its kernel addresses, scratch and copyout
 layout, ANE subtype and plane geometry, then adapting native HWX carriers and
 validating their reads, writes and cleanup on hardware. Derivation records are

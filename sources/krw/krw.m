@@ -1183,10 +1183,14 @@ static void KSLideLogToContext(void *opaque, const char *message) {
               code:10 error:error];
         return nil;
     }
+    // A17 Pro/H16 uses subtype 7 with the H18-age two-map zero carrier,
+    // whose seed carries subtype 11. Accept both seed generations and
+    // retarget the header to the exact profile subtype.
     uint32_t sourceSubtype = Read32(data, 8);
     if (Read32(data, 0) != 0xbeefface || Read32(data, 4) != 0x80 ||
         !_profile->hwxCPUSubtype ||
-        (sourceSubtype != 7 && sourceSubtype != _profile->hwxCPUSubtype)) {
+        (sourceSubtype != 7 && sourceSubtype != 11 &&
+         sourceSubtype != _profile->hwxCPUSubtype)) {
         [self fail:[NSString stringWithFormat:@"template %@ header mismatch", name]
               code:10 error:error];
         return nil;

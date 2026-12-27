@@ -1,0 +1,110 @@
+{
+  "addresses": {
+    "bulk_read_ack_control_base": "0xfffffff00b2dc118",
+    "bulk_read_ack_data_base": "0xfffffff00b36a7f0",
+    "bulk_read_control_base": "0xfffffff00b2dc1e0",
+    "bulk_read_data_base": "0xfffffff00b36a8ec",
+    "host_vm_info64_control_base": "0xfffffff00b2dc0f0",
+    "host_vm_info64_data_base": "0xfffffff00b36a650",
+    "host_vm_info64_size": "0x1a0",
+    "image_size": "0x44dc000",
+    "scratch_base": "0xfffffff00b4e5000",
+    "scratch_size": "0x3000",
+    "static_kernel_base": "0xfffffff00700c000",
+    "text_exec_base": "0xfffffff00a78c000",
+    "text_exec_probe_size": "0x100000",
+    "trace_ring_base": "0xfffffff00b4a6520",
+    "trace_ring_counter": "0xfffffff00b4be520"
+  },
+  "ane_interface": "com.apple.driver.AppleH16ANEInterface",
+  "build": "24A446",
+  "evidence": {
+    "ane_planar_consumer": "0xfffffff008b4e010",
+    "ane_planar_consumer_callsite": "0xfffffff008b4f8c0",
+    "ane_planar_consumer_stack_frame_size": "0x250",
+    "ane_planar_context_planes": [
+      251,
+      252
+    ],
+    "ane_planar_helper": "0xfffffff008b65380",
+    "ane_planar_immediate_caller": "0xfffffff008b63efc",
+    "ane_planar_immediate_stack_frame_size": "0x2b0",
+    "ane_planar_result_planes": [
+      237,
+      238
+    ],
+    "ane_bind_vector_load": "0xfffffff008b5c73c (ldp x8, x9, [x19, #0x160]); strict index check 0xfffffff008b5c748",
+    "ane_read_context_register": "x19",
+    "ane_read_count_load": "0xfffffff008b4d188",
+    "ane_read_count_store": "0xfffffff008b4d190",
+    "ane_read_envelope_link_offset": "0x2718",
+    "ane_read_gate_branch": "0xfffffff008b4d198",
+    "ane_read_high_store": "0xfffffff008b4d1e0",
+    "ane_read_low_store": "0xfffffff008b4d1d8",
+    "ane_read_post_object_link_offset": "0x2710",
+    "ane_read_result_copy": "0xfffffff008b4d1d0",
+    "ane_read_result_register": "x26",
+    "ane_text_exec_sha256": "9ed2141cc13263e1ea979cacf5060b26d985389958a63e56b9e19cd9c8d6c144",
+    "ane_zero_store": "0xfffffff008b4f9f4 (bf0318f8: STUR XZR, [X29,#-0x80])",
+    "bulk_cache_records": {
+      "ack_backing_store": "0xfffffff00b36a7f0",
+      "ack_record": "0xfffffff00b2dc118",
+      "bulk_backing_store": "0xfffffff00b36a8ec",
+      "bulk_record": "0xfffffff00b2dc1e0",
+      "host_vm_info64_backing_store": "0xfffffff00b36a650",
+      "host_vm_info64_record": "0xfffffff00b2dc0f0"
+    },
+    "bulk_flavor_3_table_index": 7,
+    "bulk_flavor_5_table_index": 2,
+    "graphics_data_base": "0xfffffff00b4a1af8",
+    "graphics_data_size": "0x1ca48",
+    "host_cache_counts": {
+      "bulk": 4,
+      "host_vm_info64": 104,
+      "read_ack": 12
+    },
+    "host_stats_signature": "0xfffffff00a7d4a28",
+    "host_stats_variant": "umull",
+    "hwx_cpu_subtype": 7,
+    "hwx_generation": "H16 (A17 Pro)",
+    "read_sink_planes": [
+      237,
+      238
+    ],
+    "scratch_derivation": "final page-aligned 0x3000 bytes of the anonymous writable prelink tail immediately before __LINKINFO",
+    "trace_counter_offset": "0x1ca28",
+    "trace_ring_offset": "0x4a28",
+    "write_max_saved_register": "x24",
+    "write_max_sink_planes": [
+      93,
+      94
+    ],
+    "write_max_store": "0xfffffff008b4faac (cmp/csel max variant: str x8, [x24])",
+    "zero_map_count": 2,
+    "zero_redirect_planes": [
+      103,
+      104
+    ],
+    "zero_sink_planes": [
+      105,
+      106
+    ],
+    "zero_template_source_subtype": 11,
+    "zero_template_target_subtype": 7
+  },
+  "firmware": {
+    "ipsw_sha256": "331bc7088ec5ebfee22b643b878dd0704a13e1a6fd49b376e445865b2fdfab08",
+    "ipsw_url": "https://updates.cdn-apple.com/2026FallFCS/531d0d56-6e43-4fb9-b4ee-abb5aab5c04f/iPhone16,2_27.0.1_24A446_Restore.ipsw"
+  },
+  "kernel_sha256": "71d3232aff357cf0e26d7252230cbcbc366b1f48d902de3d7fa5c13feea6f243",
+  "machine": "iPhone16,2",
+  "notes": [
+    "Kernelcache extracted from the restore IPSW member kernelcache.release.iphone16: IM4P sha256 33606c425d5b9ebc9db16f1e7cf5197e8437c0df09ff061c9bd16596547c4d96, decoded fileset 73023488 bytes.",
+    "The exact AppleH16ANEInterface image differs from iPhone19,2/24A446. Read, write, zero-store, bind-vector, scratch and bulk-cache fields were checked against this exact kernelcache and driver.",
+    "Only offsets were verified offline. ANE loads, KASLR, kernel read, write and restore, cleanup, and proof passes are not yet tested on hardware."
+  ],
+  "runtime_validated": false,
+  "schema": 1,
+  "status": "offsets-verified",
+  "templates_validated": false
+}
