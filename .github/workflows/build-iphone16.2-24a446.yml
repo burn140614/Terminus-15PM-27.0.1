@@ -10,20 +10,22 @@ permissions:
 
 jobs:
   build-and-release:
-    runs-on: xcode-27
+    runs-on: macos-15-intel
     steps:
       - name: Check out tagged source
         uses: actions/checkout@v4
 
-      - name: Select Xcode 27.2
+      - name: Select Xcode 26.3
         run: |
           set -e
-          test -d /Applications/Xcode_27.2.app
-          sudo xcode-select -s /Applications/Xcode_27.2.app/Contents/Developer
+          test -d /Applications/Xcode_26.3.app
+          sudo xcode-select -s /Applications/Xcode_26.3.app/Contents/Developer
           xcodebuild -version
           xcodebuild -showsdks
 
       - name: Build unsigned IPA with build.sh
+        env:
+          IPHONEOS_DEPLOYMENT_TARGET: "26.0"
         run: |
           set -e
           ./build.sh
@@ -65,7 +67,7 @@ jobs:
 
           - Exact-build profile: `iphone16,2-24A446`
           - Status: offline-verified candidate. This profile has not been runtime-tested on hardware.
-          - Build: unsigned arm64 IPA produced by `build.sh` with Xcode 27.2 and the iOS 27.2 SDK.
+          - Build: unsigned arm64 IPA produced by `build.sh` with Xcode 26.3 and the iOS 26.2 SDK. The minimum iOS version is 26.0.
           - Install: re-sign the IPA with your own Apple ID using AltStore, Sideloadly, or another sideloading tool.
           - Open Terminus and tap RUN TESTS to start the verification run.
 
