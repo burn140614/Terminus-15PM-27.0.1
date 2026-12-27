@@ -38,7 +38,7 @@
 		A10000000000000000000035 /* duo_milestone.m in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000006C /* duo_milestone.m */; };
 		A10000000000000000000036 /* duo_worker_io.m in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000006E /* duo_worker_io.m */; };
 		A10000000000000000000037 /* revealer_squircle.png in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000006A /* revealer_squircle.png */; };
-		A10000000000000000000038 /* revealer_squircle@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000070 /* revealer_squircle@2x.png */; };
+		A10000000000000000000038 /* revealer_squircle@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000071 /* revealer_squircle@2x.png */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -92,7 +92,7 @@
 		A20000000000000000000068 /* remotecall.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = remotecall.h; sourceTree = "<group>"; };
 		A20000000000000000000069 /* remotecall.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = remotecall.m; sourceTree = "<group>"; };
 		A2000000000000000000006A /* revealer_squircle.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = revealer_squircle.png; sourceTree = "<group>"; };
-		A20000000000000000000070 /* revealer_squircle@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "revealer_squircle@2x.png"; sourceTree = "<group>"; };
+		A20000000000000000000071 /* revealer_squircle@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "revealer_squircle@2x.png"; sourceTree = "<group>"; };
 		A2000000000000000000006B /* duo_milestone.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = duo_milestone.h; sourceTree = "<group>"; };
 		A2000000000000000000006C /* duo_milestone.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = duo_milestone.m; sourceTree = "<group>"; };
 		A2000000000000000000006D /* duo_worker_io.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = duo_worker_io.h; sourceTree = "<group>"; };
@@ -213,7 +213,7 @@
 				A20000000000000000000068 /* remotecall.h */,
 				A20000000000000000000069 /* remotecall.m */,
 				A2000000000000000000006A /* revealer_squircle.png */,
-				A20000000000000000000070 /* revealer_squircle@2x.png */,
+				A20000000000000000000071 /* revealer_squircle@2x.png */,
 				A40000000000000000000011 /* remotecall */,
 			);
 			path = demo/app;
