@@ -200,7 +200,7 @@ static NSString *SystemValue(const char *name)
             case DemoPhaseRemoteCall3:
                 [self appendLog:@"Running RemoteCall (3/3)..."];
                 break;
-            case DemoPhaseDone:
+            case DemoPhaseDone: {
                 [self appendStage:@"PASS"];
                 [self append:@"Demo completed. The overlay stays on SpringBoard."];
                 [self setRunTitle:@"DEMO DONE"];
@@ -221,7 +221,8 @@ static NSString *SystemValue(const char *name)
                     });
                 });
                 break;
-            case DemoPhaseFailed:
+            }
+            case DemoPhaseFailed: {
                 [self appendStage:@"FAIL"];
                 [self append:@"Demo failed. See Documents/Demo.log for details."];
                 dispatch_async(dispatch_get_main_queue(), ^{
@@ -232,6 +233,7 @@ static NSString *SystemValue(const char *name)
                                      forState:UIControlStateNormal];
                 });
                 break;
+            }
         }
     });
 }
