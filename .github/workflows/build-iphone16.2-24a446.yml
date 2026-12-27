@@ -27,8 +27,8 @@ jobs:
         env:
           IPHONEOS_DEPLOYMENT_TARGET: "26.0"
         run: |
-          set -e
-          ./build.sh
+          set -eo pipefail
+          ./build.sh 2>&1 | tee "$RUNNER_TEMP/build.log"
           IPA="$GITHUB_WORKSPACE/build/Terminus.ipa"
           test -f "$IPA"
           unzip -l "$IPA"
@@ -39,12 +39,21 @@ jobs:
           APP="$CHECK/Payload/Terminus.app"
           test -x "$APP/Terminus"
           lipo -info "$APP/Terminus"
-          lipo -info "$APP/Terminus" | grep -q arm64
+          lipo -info "$APP/Terminus" | grep -q arm64e
           test -f "$APP/read_template.hwx"
           test -f "$APP/zero_h18_template.hwx"
           /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist"
           /usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$APP/Info.plist"
           (cd "$GITHUB_WORKSPACE/build" && shasum -a 256 Terminus.ipa > Terminus.ipa.sha256)
+
+      - name: Report build failure
+        if: failure()
+        run: |
+          if [ -f "$RUNNER_TEMP/build.log" ]; then
+            grep -E "error:|fatal error|BUILD FAILED|The following build commands failed" "$RUNNER_TEMP/build.log" | tail -n 15 | while IFS= read -r line; do
+              echo "::error title=xcodebuild::${line//%/%25}"
+            done
+          fi
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
