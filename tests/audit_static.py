@@ -49,6 +49,9 @@ def main() -> None:
     assert "@interface KRWContext" not in public
     assert "@interface KRWContext" in private
     assert 'setTitle:@"RUN TESTS"' in app
+    assert 'setTitle:@"RUN DEMO"' in app
+    assert "RemoteCallRun(^(DemoPhase phase)" in app
+    assert "buttonPressed" in app
     assert "status = krw_run_probe();" in app
     assert "static int RunProofLocked(void)" in api
     proof_api = api[
@@ -69,6 +72,12 @@ def main() -> None:
     assert "kaslr_slide.c in Sources" in project
     assert "leak.c in Sources" in project
     assert "grabkernel.m in Sources" in project
+    assert "demo_run.m in Sources" in project
+    assert "demo_target.m in Sources" in project
+    assert "remotecall.m in Sources" in project
+    assert "duo_milestone.m in Sources" in project
+    assert "duo_worker_io.m in Sources" in project
+    assert "revealer_squircle.png in Resources" in project
 
     engine = read(KRW / "krw.m")
     assert "sourceSubtype != 11" in engine

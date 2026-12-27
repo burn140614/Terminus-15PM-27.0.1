@@ -70,6 +70,7 @@ jobs:
           - Build: unsigned arm64 IPA produced by `build.sh` with Xcode 26.3 and the iOS 26.2 SDK. The minimum iOS version is 26.0.
           - Install: re-sign the IPA with your own Apple ID using AltStore, Sideloadly, or another sideloading tool.
           - Open Terminus and tap RUN TESTS to start the verification run.
+          - When the tests pass, the button changes to RUN DEMO. Tap RUN DEMO to start the SpringBoard demo.
 
           Running this exploit can panic or reboot the device. Back up your data first.
           EOF

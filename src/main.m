@@ -1,7 +1,10 @@
 #import "krw.h"
+#import "bridging_header.h"
 
 #import <UIKit/UIKit.h>
+#import <stdlib.h>
 #import <sys/sysctl.h>
+#import <unistd.h>
 
 static NSString *SystemValue(const char *name)
 {
@@ -23,6 +26,7 @@ static NSString *SystemValue(const char *name)
 @property(nonatomic) NSMutableArray<NSString *> *pendingLogs;
 @property(nonatomic) BOOL logFlushPending;
 @property(nonatomic) BOOL running;
+@property(nonatomic) BOOL demoReady;
 @property(nonatomic) BOOL autoStarted;
 @end
 
@@ -31,7 +35,7 @@ static NSString *SystemValue(const char *name)
 - (NSString *)headerText
 {
     return [NSString stringWithFormat:
-        @"Terminus\n%@ / %@\n\nTap RUN TESTS to initialize and verify kernel I/O.\n",
+        @"Terminus\n%@ / %@\n\nTap RUN TESTS to initialize and verify kernel I/O.\nAfter it passes, tap RUN DEMO to start the RemoteCall demo.\n",
         SystemValue("hw.machine"), SystemValue("kern.osversion")];
 }
 
@@ -58,7 +62,7 @@ static NSString *SystemValue(const char *name)
     self.runButton.titleLabel.font = [UIFont monospacedSystemFontOfSize:14
                                                                weight:UIFontWeightSemibold];
     [self.runButton setTitle:@"RUN TESTS" forState:UIControlStateNormal];
-    [self.runButton addTarget:self action:@selector(run)
+    [self.runButton addTarget:self action:@selector(buttonPressed)
              forControlEvents:UIControlEventTouchUpInside];
 
     [self.view addSubview:self.output];
@@ -139,13 +143,96 @@ static NSString *SystemValue(const char *name)
     });
 }
 
-- (void)finish:(int)status
+- (void)finish:(int)status demoReady:(BOOL)demoReady
 {
     dispatch_async(dispatch_get_main_queue(), ^{
         self.running = NO;
-        self.runButton.enabled = status != KRWStatusOK;
-        [self.runButton setTitle:status == KRWStatusOK ? @"PASS" : @"TRY AGAIN"
-                         forState:UIControlStateNormal];
+        BOOL canRunDemo = status == KRWStatusOK && demoReady;
+        self.demoReady = canRunDemo;
+        if (status == KRWStatusOK) {
+            self.runButton.enabled = canRunDemo;
+            [self.runButton setTitle:canRunDemo ? @"RUN DEMO" : @"PASS"
+                             forState:UIControlStateNormal];
+        } else {
+            self.runButton.enabled = YES;
+            [self.runButton setTitle:@"TRY AGAIN"
+                             forState:UIControlStateNormal];
+        }
+    });
+}
+
+- (void)buttonPressed
+{
+    if (self.demoReady) {
+        [self runDemo];
+    } else {
+        [self run];
+    }
+}
+
+- (void)runDemo
+{
+    if (self.running || !self.demoReady) return;
+    self.running = YES;
+    self.runButton.enabled = NO;
+    [self appendStage:@"RemoteCall demo"];
+    [self append:@"Starting the SpringBoard RemoteCall demo."];
+    [self setRunTitle:@"RUNNING DEMO"];
+    RemoteCallRun(^(DemoPhase phase) {
+        switch (phase) {
+            case DemoPhaseIdle:
+                break;
+            case DemoPhaseKASLR:
+                [self appendLog:@"Preparing the demo session..."];
+                break;
+            case DemoPhaseExploit:
+                [self appendLog:@"Kernel primitive ready for the demo."];
+                break;
+            case DemoPhaseFind:
+                [self appendLog:@"Finding SpringBoard..."];
+                break;
+            case DemoPhaseRemoteCall:
+                [self appendLog:@"Running RemoteCall (1/3)..."];
+                break;
+            case DemoPhaseRemoteCall2:
+                [self appendLog:@"Running RemoteCall (2/3)..."];
+                break;
+            case DemoPhaseRemoteCall3:
+                [self appendLog:@"Running RemoteCall (3/3)..."];
+                break;
+            case DemoPhaseDone:
+                [self appendStage:@"PASS"];
+                [self append:@"Demo completed. The overlay stays on SpringBoard."];
+                [self setRunTitle:@"DEMO DONE"];
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    self.running = NO;
+                    self.demoReady = NO;
+                    self.runButton.enabled = NO;
+                    dispatch_after(dispatch_time(DISPATCH_TIME_NOW,
+                                                 1500 * NSEC_PER_MSEC),
+                                   dispatch_get_main_queue(), ^{
+                        [UIApplication.sharedApplication
+                            performSelector:NSSelectorFromString(@"suspend")];
+                        dispatch_after(dispatch_time(DISPATCH_TIME_NOW,
+                                                     500 * NSEC_PER_MSEC),
+                                       dispatch_get_main_queue(), ^{
+                            exit(0);
+                        });
+                    });
+                });
+                break;
+            case DemoPhaseFailed:
+                [self appendStage:@"FAIL"];
+                [self append:@"Demo failed. See Documents/Demo.log for details."];
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    self.running = NO;
+                    self.demoReady = YES;
+                    self.runButton.enabled = YES;
+                    [self.runButton setTitle:@"RUN DEMO"
+                                     forState:UIControlStateNormal];
+                });
+                break;
+        }
     });
 }
 
@@ -153,6 +240,7 @@ static NSString *SystemValue(const char *name)
 {
     if (self.running) return;
     self.running = YES;
+    self.demoReady = NO;
     self.runButton.enabled = NO;
     self.output.text = self.headerText;
     [self.runButton setTitle:@"INITIALIZING" forState:UIControlStateNormal];
@@ -176,7 +264,7 @@ static NSString *SystemValue(const char *name)
             if (kaslrOnly) {
                 [self appendStage:@"PASS"];
                 [self append:@"KASLR slide resolved and cached for this boot."];
-                [self finish:KRWStatusOK];
+                [self finish:KRWStatusOK demoReady:NO];
                 return;
             }
             [self append:@"KASLR slide cached. Continuing initialization."];
@@ -185,7 +273,7 @@ static NSString *SystemValue(const char *name)
         if (status != KRWStatusOK) {
             [self appendStage:@"FAIL"];
             [self append:krw_last_error() ?: @"Initialization failed."];
-            [self finish:status];
+            [self finish:status demoReady:NO];
             return;
         }
 
@@ -224,7 +312,7 @@ static NSString *SystemValue(const char *name)
                 }
                 [self appendStage:@"FAIL"];
                 [self append:proofError ?: @"Conformance failed."];
-                [self finish:status];
+                [self finish:status demoReady:NO];
                 return;
             }
         }
@@ -236,7 +324,7 @@ static NSString *SystemValue(const char *name)
                 [self appendStage:@"FAIL"];
                 [self append:[NSString stringWithFormat:
                     @"Socket cleanup failed: %@", krw_last_error()]];
-                [self finish:status];
+                [self finish:status demoReady:NO];
                 return;
             }
         }
@@ -245,7 +333,7 @@ static NSString *SystemValue(const char *name)
         [self append:[NSString stringWithFormat:
             @"Kernel base: %#llx\nKernel slide: %#llx\nCapabilities: %#llx",
             info.kernelBase, info.kernelSlide, info.capabilities]];
-        [self finish:KRWStatusOK];
+        [self finish:KRWStatusOK demoReady:YES];
     });
 }
 

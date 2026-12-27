@@ -104,6 +104,9 @@ closes the sockets, and unlocks and unmaps the page.
 
 `Demo` contains a SpringBoard remote-call demonstration built on
 Terminus. It installs an animated overlay that remains active after Demo exits.
+In Terminus, tap `RUN TESTS` first. When the tests pass, the button changes to
+`RUN DEMO`. The demo starts only when you tap `RUN DEMO`. After the demo
+finishes, Terminus leaves the overlay on SpringBoard and exits.
 Reboot before retrying if `Documents/bulk_session.open` survives a run.
 
 ## KASLR slide recovery

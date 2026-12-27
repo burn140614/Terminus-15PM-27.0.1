@@ -8,7 +8,7 @@
     "host_vm_info64_data_base": "0xfffffff00b36a650",
     "host_vm_info64_size": "0x1a0",
     "image_size": "0x44dc000",
-    "scratch_base": "0xfffffff00b4e5000",
+    "scratch_base": "0xfffffff00b4bb520",
     "scratch_size": "0x3000",
     "static_kernel_base": "0xfffffff00700c000",
     "text_exec_base": "0xfffffff00a78c000",
@@ -71,7 +71,14 @@
       237,
       238
     ],
-    "scratch_derivation": "final page-aligned 0x3000 bytes of the anonymous writable prelink tail immediately before __LINKINFO",
+    "scratch_derivation": "final 0x3000 bytes of the IOMobileGraphicsFamily graphics trace ring (trace_ring_counter - 0x3000); read setup zeroes the ring counter so new trace writes start at the ring base",
+    "scratch_tail_occupants": {
+      "0xfffffff00b4e1a60..0xfffffff00b4e6c18": "com.apple.kec.corecrypto __DATA",
+      "0xfffffff00b4e6c18..0xfffffff00b4e7358": "com.apple.filesystems.lifs __DATA",
+      "0xfffffff00b4e7358..0xfffffff00b4e7484": "com.apple.driver.mDNSOffloadUserClient-Embedded __DATA",
+      "0xfffffff00b4e7488..0xfffffff00b4e7a30": "com.apple.filesystems.tmpfs __DATA",
+      "free_tail_before_LINKINFO": "0xfffffff00b4e7a30..0xfffffff00b4e8000 (0x5d0 bytes)"
+    },
     "trace_counter_offset": "0x1ca28",
     "trace_ring_offset": "0x4a28",
     "write_max_saved_register": "x24",
@@ -101,7 +108,8 @@
   "notes": [
     "Kernelcache extracted from the restore IPSW member kernelcache.release.iphone16: IM4P sha256 33606c425d5b9ebc9db16f1e7cf5197e8437c0df09ff061c9bd16596547c4d96, decoded fileset 73023488 bytes.",
     "The exact AppleH16ANEInterface image differs from iPhone19,2/24A446. Read, write, zero-store, bind-vector, scratch and bulk-cache fields were checked against this exact kernelcache and driver.",
-    "Only offsets were verified offline. ANE loads, KASLR, kernel read, write and restore, cleanup, and proof passes are not yet tested on hardware."
+"Only offsets were verified offline. ANE loads, KASLR, kernel read, write and restore, cleanup, and proof passes are not yet tested on hardware.",
+    "The first scratch candidate 0xfffffff00b4e5000..0xfffffff00b4e8000 overlapped the corecrypto, lifs, mDNSOffloadUserClient-Embedded and tmpfs __DATA segments listed above. It was replaced with the trace-ring tail at 0xfffffff00b4bb520..0xfffffff00b4be520, matching the fallback used by the iPad16,1 profile."
   ],
   "runtime_validated": false,
   "schema": 1,

@@ -378,9 +378,14 @@ static const KRWTargetProfile kProfiles[] = {
         .imageSize = 0x44dc000ULL,
         .traceRingBase = 0xfffffff00b4a6520ULL,
         .traceRingCounter = 0xfffffff00b4be520ULL,
-        // Final three page-aligned pages of the anonymous writable prelink
-        // tail immediately before __LINKINFO.
-        .scratchBase = 0xfffffff00b4e5000ULL,
+        // The tail before __LINKINFO is not free on this build: corecrypto,
+        // lifs, mDNSOffloadUserClient and tmpfs __DATA end at
+        // 0xfffffff00b4e7a30, leaving only 0x5d0 bytes. The earlier
+        // 0xfffffff00b4e5000 window overlapped those live kext segments and
+        // made the first ANE bootstrap writes corrupt live kernel data. Use
+        // the final 0x3000 bytes of the graphics trace ring instead; read
+        // setup zeroes its counter, as on the iPad16,1 profile.
+        .scratchBase = 0xfffffff00b4bb520ULL,
         .scratchSize = 0x3000ULL,
         .textExecBase = 0xfffffff00a78c000ULL,
         .textExecProbeSize = 0x100000ULL,
