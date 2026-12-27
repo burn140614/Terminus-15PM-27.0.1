@@ -30,6 +30,8 @@ def main() -> None:
         "iPhone12,8",
         "24B156",
         "iPhone19,2",
+        "iPhone16,1",
+        "iPhone16,2",
         "24A446",
         "iPhone19,4",
         "24A94425",
@@ -51,7 +53,13 @@ def main() -> None:
         "24A446 final nested run loop is disabled",
     ):
         assert invariant in duo
-    for value in ("0xfffffe000b7c8840", "0xfffffe000b87f948"):
+    for value in (
+        "0xfffffe000b7c8840",
+        "0xfffffe000b87f948",
+        "0xfffffff00b31da48",
+        "0xfffffff00b3a4208",
+        "KRWDuoRemoteCallTarget24A446H18Phone16",
+    ):
         assert value in offsets
 
     print("PASS")

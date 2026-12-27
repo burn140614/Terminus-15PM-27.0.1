@@ -22,7 +22,9 @@ static void DemoLog(NSString *line)
         [handle seekToEndOfFile];
     });
 
-    NSData *data = [[line stringByAppendingString:@"\n"]
+    NSString *timestamped = [NSString stringWithFormat:@"%.3f %@\n",
+        NSDate.date.timeIntervalSince1970, line];
+    NSData *data = [timestamped
         dataUsingEncoding:NSUTF8StringEncoding];
     @try {
         [handle writeData:data];

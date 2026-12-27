@@ -34,6 +34,7 @@ def main() -> None:
         ("iPhone12,3", "24B156"),
         ("iPhone12,8", "24B156"),
         ("iPhone12,8", "24A446"),
+        ("iPhone16,1", "24A446"),
         ("iPhone16,2", "24A446"),
         ("iPhone19,2", "24A446"),
         ("iPhone19,4", "24A94425"),
@@ -51,6 +52,8 @@ def main() -> None:
     assert 'setTitle:@"RUN TESTS"' in app
     assert 'setTitle:@"RUN DEMO"' in app
     assert "RemoteCallRun(^(DemoPhase phase)" in app
+    assert "DemoSupportedForCurrentDevice" in app
+    assert "RCDemoTargetUnsupported" in app
     assert "buttonPressed" in app
     assert "status = krw_run_probe();" in app
     assert "static int RunProofLocked(void)" in api
@@ -78,6 +81,7 @@ def main() -> None:
     assert "duo_milestone.m in Sources" in project
     assert "duo_worker_io.m in Sources" in project
     assert "revealer_squircle.png in Resources" in project
+    assert "revealer_squircle@2x.png in Resources" in project
     assert "ARCHS = arm64e;" in project
 
     engine = read(KRW / "krw.m")

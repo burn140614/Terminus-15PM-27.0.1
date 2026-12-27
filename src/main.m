@@ -1,5 +1,6 @@
 #import "krw.h"
 #import "bridging_header.h"
+#import "demo_target.h"
 
 #import <UIKit/UIKit.h>
 #import <stdlib.h>
@@ -20,6 +21,11 @@ static NSString *SystemValue(const char *name)
     return [NSString stringWithUTF8String:data.bytes] ?: @"?";
 }
 
+static BOOL DemoSupportedForCurrentDevice(void)
+{
+    return RCDemoCurrentTarget(NULL, NULL) != RCDemoTargetUnsupported;
+}
+
 @interface TerminusViewController : UIViewController
 @property(nonatomic) UITextView *output;
 @property(nonatomic) UIButton *runButton;
@@ -34,9 +40,11 @@ static NSString *SystemValue(const char *name)
 
 - (NSString *)headerText
 {
+    NSString *demoLine = DemoSupportedForCurrentDevice() ?
+        @"\nAfter it passes, tap RUN DEMO to start the RemoteCall demo." : @"";
     return [NSString stringWithFormat:
-        @"Terminus\n%@ / %@\n\nTap RUN TESTS to initialize and verify kernel I/O.\nAfter it passes, tap RUN DEMO to start the RemoteCall demo.\n",
-        SystemValue("hw.machine"), SystemValue("kern.osversion")];
+        @"Terminus\n%@ / %@\n\nTap RUN TESTS to initialize and verify kernel I/O.%@\n",
+        SystemValue("hw.machine"), SystemValue("kern.osversion"), demoLine];
 }
 
 - (void)viewDidLoad
@@ -335,7 +343,7 @@ static NSString *SystemValue(const char *name)
         [self append:[NSString stringWithFormat:
             @"Kernel base: %#llx\nKernel slide: %#llx\nCapabilities: %#llx",
             info.kernelBase, info.kernelSlide, info.capabilities]];
-        [self finish:KRWStatusOK demoReady:YES];
+        [self finish:KRWStatusOK demoReady:DemoSupportedForCurrentDevice()];
     });
 }
 

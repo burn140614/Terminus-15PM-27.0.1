@@ -42,6 +42,7 @@ jobs:
           lipo -info "$APP/Terminus" | grep -q arm64e
           test -f "$APP/read_template.hwx"
           test -f "$APP/zero_h18_template.hwx"
+          test -f "$APP/revealer_squircle@2x.png"
           /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist"
           /usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$APP/Info.plist"
           (cd "$GITHUB_WORKSPACE/build" && shasum -a 256 Terminus.ipa > Terminus.ipa.sha256)
@@ -72,14 +73,15 @@ jobs:
           set -e
           NOTES="$RUNNER_TEMP/release-notes.md"
           cat > "$NOTES" <<'EOF'
-          Unsigned arm64e IPA for iPhone 15 Pro Max (`iPhone16,2`) on iOS 27.0.1 (`24A446`).
+          Unsigned arm64e IPA for iPhone 15 Pro (`iPhone16,1`) and iPhone 15 Pro Max (`iPhone16,2`) on iOS 27.0.1 (`24A446`).
 
-          - Exact-build profile: `iphone16,2-24A446`
-          - Status: offline-verified candidate. This profile has not been runtime-tested on hardware.
+          - Exact-build profiles: `iphone16,1-24A446` and `iphone16,2-24A446`. Both share the same exact kernelcache.
+          - Demo support: RemoteCall and the animated overlay now work on both models with build `24A446`.
+          - Status: the iPhone16,2 profile was derived offline. The iPhone16,1 profile is community-submitted and reports successful hardware runs. This build has not been run on a device by this repository's maintainer.
           - Build: unsigned arm64e IPA produced by `build.sh` with Xcode 26.3 and the iOS 26.2 SDK. The minimum iOS version is 26.0.
           - Install: re-sign the IPA with your own Apple ID using AltStore, Sideloadly, or another sideloading tool.
           - Open Terminus and tap RUN TESTS to start the verification run.
-          - When the tests pass, the button changes to RUN DEMO. Tap RUN DEMO to start the SpringBoard demo.
+          - On supported demo targets, the button changes to RUN DEMO when the tests pass. On other targets it stays a disabled PASS button.
 
           Running this exploit can panic or reboot the device. Back up your data first.
           EOF
@@ -87,6 +89,6 @@ jobs:
             "build/Terminus.ipa" \
             "build/Terminus.ipa.sha256" \
             --repo "$GITHUB_REPOSITORY" \
-            --title "Terminus for iPhone16,2 / 24A446" \
+            --title "Terminus for iPhone16,1 and iPhone16,2 / 24A446" \
             --notes-file "$NOTES" \
             --prerelease

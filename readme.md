@@ -24,9 +24,13 @@ Terminus has been tested on these device/build pairs:
 | iPhone 18 Pro (`iPhone19,2`) | 27.0.1 | `24A446` |
 | iPhone Duo (`iPhone19,4`) | 27.1 | `24A94425` |
 
-An offline-verified candidate profile is also included for iPhone 15 Pro Max
-(`iPhone16,2`) on iOS 27.0.1 (`24A446`). It has not been runtime-tested on
-hardware. See [iphone16,2-24a446.json](device_profiles/iphone16,2-24a446.json).
+Profiles are also included for iPhone 15 Pro (`iPhone16,1`) and iPhone 15 Pro
+Max (`iPhone16,2`) on iOS 27.0.1 (`24A446`). Both share the same exact
+kernelcache. The `iPhone16,1` profile is community-submitted and reports
+successful kernel I/O and RemoteCall demo runs on hardware. See
+[iphone16,1-24a446.json](device_profiles/iphone16,1-24a446.json). The
+`iPhone16,2` profile was derived offline; see
+[iphone16,2-24a446.json](device_profiles/iphone16,2-24a446.json).
 
 Bringing up a target means deriving its kernel addresses, scratch and copyout
 layout, ANE subtype and plane geometry, then adapting native HWX carriers and
@@ -105,8 +109,11 @@ closes the sockets, and unlocks and unmaps the page.
 `Demo` contains a SpringBoard remote-call demonstration built on
 Terminus. It installs an animated overlay that remains active after Demo exits.
 In Terminus, tap `RUN TESTS` first. When the tests pass, the button changes to
-`RUN DEMO`. The demo starts only when you tap `RUN DEMO`. After the demo
-finishes, Terminus leaves the overlay on SpringBoard and exits.
+`RUN DEMO` only on devices and builds the demo supports. Other devices keep a
+disabled `PASS` button. The demo starts only when you tap `RUN DEMO`. After the
+demo finishes, Terminus leaves the overlay on SpringBoard and exits.
+The demo supports iPhone12,8 / `24B156`, iPhone19,4 / `24A94425`,
+iPhone19,2 / `24A446`, iPhone16,1 / `24A446`, and iPhone16,2 / `24A446`.
 Reboot before retrying if `Documents/bulk_session.open` survives a run.
 
 ## KASLR slide recovery
